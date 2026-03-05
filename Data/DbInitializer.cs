@@ -6,27 +6,50 @@ namespace CrudApi.Data
     {
         public static void Initialize(AppDbContext context)
         {
-            // Si ya hay datos, no hace nada
-            if (context.Usuarios.Any())
-                return;
-
-            var usuarios = new Usuario[]
+            // Seed Usuarios
+            if (!context.Usuarios.Any())
             {
-                new Usuario
+                var usuarios = new Usuario[]
                 {
-                    Nombre = "Admin",
-                    Email = "admin@crudapi.com",
-                    FechaCreacion = DateTime.UtcNow
-                },
-                new Usuario
-                {
-                    Nombre = "Demo",
-                    Email = "demo@crudapi.com",
-                    FechaCreacion = DateTime.UtcNow
-                }
-            };
+                    new Usuario
+                    {
+                        Nombre = "Admin",
+                        Email = "admin@crudapi.com",
+                        FechaCreacion = DateTime.UtcNow
+                    },
+                    new Usuario
+                    {
+                        Nombre = "Demo",
+                        Email = "demo@crudapi.com",
+                        FechaCreacion = DateTime.UtcNow
+                    }
+                };
 
-            context.Usuarios.AddRange(usuarios);
+                context.Usuarios.AddRange(usuarios);
+            }
+
+            // Seed Productos
+            if (!context.Productos.Any())
+            {
+                var productos = new Producto[]
+                {
+                    new Producto
+                    {
+                        Description = "Mouse",
+                        Manufacturer = "logitec",
+                        Price = 15.99m
+                    },
+                    new Producto
+                    {
+                        Description = "Teclado",
+                        Manufacturer = "logitec",
+                        Price = 25.50m
+                    }
+                };
+
+                context.Productos.AddRange(productos);
+            }
+
             context.SaveChanges();
         }
     }
